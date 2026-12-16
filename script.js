@@ -1,7 +1,7 @@
-const API_KEY = 'ded7bbedd88a4be6b31d943077c0faac';
+const API_KEY = 'fd5c52992ce94db8aae1c71e1104d1fe';
 const recipeList = document.querySelector("#recipe-list");
 
-function displayReceipes(){
+function displayReceipes(recipes){
     recipeList.innerHTML = "";
     recipes.forEach((recipe) => {
         
@@ -13,7 +13,7 @@ function displayReceipes(){
         img.alt = recipe.title;
 
         const heading = document.createElement("h2");
-        heading.textContent = recipe.title;
+        heading.textContent = recipe.title;                                                         
 
         const para = document.createElement("p");
 
@@ -23,7 +23,7 @@ function displayReceipes(){
         // Extracting ingredients
         const ingredients = recipe.extendedIngredients
             .map((item) => item.original)
-            .join(", ");
+            .join();
 
         para.append(strong, ingredients);
 
@@ -48,8 +48,8 @@ async function getRecipes() {
     return response.recipes;
 }
 
-function init(){
-    const recipes = getRecipes();
+async function init(){
+    const recipes = await getRecipes();
     displayReceipes(recipes);
 }
 

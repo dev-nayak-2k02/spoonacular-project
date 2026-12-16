@@ -1,15 +1,9 @@
-let btnStart = document.querySelector('#start');
-let btnStop = document.querySelector('#stop');
-function action(){
-    console.log('function',Date.now())
-}
-let setAction;
-
-btnStart.addEventListener('click',()=>{
-    console.log('clicked')
-    setAction = setInterval(action,2000);
-});
-btnStop.addEventListener('click',()=>{
-    clearInterval(setAction)
-    console.log('function is cleared')
+const API_KEY = 'ded7bbedd88a4be6b31d943077c0faac';
+fetch(`https://api.spoonacular.com/recipes/random?number=10&apiKey=${API_KEY}`)
+.then((data)=>{
+    return data.json()
+}).then((data)=>{
+    console.log(data)
+}).catch((error)=>{
+    console.log(error)
 })

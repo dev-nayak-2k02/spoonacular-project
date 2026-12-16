@@ -7,9 +7,9 @@ let setAction;
 
 btnStart.addEventListener('click',()=>{
     console.log('clicked')
-    setAction = setTimeout(action,2000);
+    setAction = setInterval(action,2000);
 });
 btnStop.addEventListener('click',()=>{
-    clearTimeout(setAction)
+    clearInterval(setAction)
     console.log('function is cleared')
 })
